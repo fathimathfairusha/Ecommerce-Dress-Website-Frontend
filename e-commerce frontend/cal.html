@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="java.css">
+</head>
+
+<body>
+
+  <div class="main-div">
+    <div class="top-div">
+      <div class="zero-div">
+        <p id="zero-op" class="zero">0</p>
+        <p id='plus' class="plus-op"></p>
+      </div>
+    </div>
+
+    <div class="centre-div">
+      <button class="button1" onclick="num('7')">7</button>
+      <button class="button1" onclick="num('8')">8</button>
+      <button class="button1" onclick="num('9')">9</button>
+      <button class="button1" onclick="operator('/')">/</button>
+      <button class="button1" onclick="num('4')">4</button>
+      <button class="button1" onclick="num('5')">5</button>
+      <button class="button1" onclick="num('6')">6</button>
+      <button class="button1" onclick="operator('*')">*</button>
+      <button class="button1" onclick="num('1')">1</button>
+      <button class="button1" onclick="num('2')">2</button>
+      <button class="button1" onclick="num('3')">3</button>
+      <button class="button1" onclick="operator('-')">-</button>
+      <button class="button1" onclick="num('0')">0</button>
+      <button class="button1" onclick="num('.')">.</button>
+      <button class="button1" onclick="equal()">=</button>
+      <button class="button1" onclick="operator('+')">+</button>
+
+    </div>
+
+    <div class="bottom-div">
+      <button id="clear-button" class="clear" onclick="clear2()">C</button>
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    let a = ''
+    let b = ''
+    let c = []
+    function num(x) {
+      a += x
+      document.getElementById('zero-op').innerHTML = a
+    }
+
+    function operator(x) {
+      document.getElementById('plus').innerHTML = (x)
+    }
+
+    function equal(x) {
+      document.getElementById('zero-op').innerHTML = (x)
+
+      var text;
+      function add(x, y) {
+        return x + y
+      }
+
+      function sub(x, y) {
+        return x - y
+      }
+
+      function multi(x, y) {
+        return x * y
+      }
+
+      function div(x, y) {
+        return x / y
+      }
+
+      if (b == '+') {
+       text=a.reduce(add)
+      }
+
+      else if (b == '-') {
+        text=a.reduce(sub)
+      }
+
+      else if (b == '*') {
+       text=a.reduce(multi)
+      }
+
+      else if (b == '/') {
+        text=a.reduce(div)
+      }
+
+    }
+
+
+    function clear2() {
+      a = ''
+      b = ''
+      c = []
+      document.getElementById('plus').innerHTML = ''
+      document.getElementById('zero-op').innerHTML = '0'
+
+    }
+
+
+  </script>
+
+</body>
+
+</html>
